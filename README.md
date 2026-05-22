@@ -14,7 +14,7 @@
 
 | Tampilan Utama | Setelah Tambah Transaksi |
 |:-:|:-:|
-| ![alt text](<tampilan awal.jpeg>) | ![alt text](input.jpeg) |
+| ![alt text](awal.jpeg) | ![alt text](transaksi.jpeg) |
 
 ---
 

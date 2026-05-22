@@ -117,17 +117,14 @@ const ListKosong = () => (
 
 // ─── Komponen Utama ───────────────────────────────────────────────────────────
 export default function App() {
-  // ✅ Sesuai clue soal: saldo awal Rp 0 (array kosong)
   const [transaksi, setTransaksi] = useState([]);
   const [keterangan, setKeterangan] = useState('');
   const [nominal, setNominal] = useState('');
 
-  // ✅ Hitung total saldo dengan reduce (sesuai clue soal)
   const totalSaldo = transaksi.reduce((acc, item) => {
     return item.tipe === 'masuk' ? acc + item.nominal : acc - item.nominal;
   }, 0);
 
-  // ✅ Tambah transaksi
   const tambahTransaksi = (tipe) => {
     if (keterangan.trim() === '') {
       Alert.alert('Perhatian', 'Keterangan tidak boleh kosong.');
@@ -139,7 +136,6 @@ export default function App() {
       return;
     }
 
-    // ✅ Struktur data sesuai clue soal: { id, ket, nominal, tipe }
     const transaksiBar = {
       id: Date.now().toString(),
       ket: keterangan.trim(),
@@ -152,7 +148,6 @@ export default function App() {
     setNominal('');
   };
 
-  // ✅ Render item: warna HIJAU untuk masuk, MERAH untuk keluar
   const renderItem = ({ item }) => (
     <View style={styles.itemTransaksi}>
       <View style={[styles.ikonWrapper, item.tipe === 'masuk' ? styles.ikonBgMasuk : styles.ikonBgKeluar]}>
@@ -168,7 +163,6 @@ export default function App() {
         </Text>
       </View>
 
-      {/* ✅ Conditional styling: hijau = masuk, merah = keluar */}
       <Text
         style={[
           styles.nominalText,
@@ -186,15 +180,15 @@ export default function App() {
       style={styles.container}
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
     >
-      <StatusBar backgroundColor="#1D4ED8" barStyle="light-content" />
+      {/* Ubah warna status bar sesuai background baru */}
+      <StatusBar backgroundColor="#0F172A" barStyle="light-content" />
 
       {/* App Bar */}
       <View style={styles.appBar}>
         <Text style={styles.appBarJudul}>DompetKu</Text>
-        <Text style={styles.appBarSubjudul}>Pencatat Keuangan Pribadi</Text>
+        <Text style={styles.appBarSubjudul}>Kendali penuh atas setiap rupiah.</Text>
       </View>
 
-      {/* ✅ FlatList dengan ListHeaderComponent sebagai elemen (bukan fungsi) */}
       <FlatList
         data={transaksi}
         keyExtractor={(item) => item.id}
@@ -226,9 +220,9 @@ const styles = StyleSheet.create({
     backgroundColor: '#F3F4F6',
   },
 
-  // App Bar
+  // App Bar — warna utama: slate gelap (#0F172A), bukan biru terang
   appBar: {
-    backgroundColor: '#1D4ED8',
+    backgroundColor: '#0F172A',
     paddingTop: Platform.OS === 'android' ? StatusBar.currentHeight + 12 : 54,
     paddingBottom: 16,
     paddingHorizontal: 20,
@@ -239,14 +233,14 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
   appBarSubjudul: {
-    color: '#BFDBFE',
+    color: '#94A3B8',   // slate-400, cocok di atas background gelap
     fontSize: 13,
     marginTop: 2,
   },
 
-  // Header Saldo
+  // Header Saldo — background sama dengan app bar agar menyatu
   headerSaldo: {
-    backgroundColor: '#1D4ED8',
+    backgroundColor: '#0F172A',
     paddingHorizontal: 20,
     paddingBottom: 28,
     paddingTop: 4,
@@ -255,7 +249,7 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   labelSaldo: {
-    color: '#BFDBFE',
+    color: '#94A3B8',
     fontSize: 14,
     textAlign: 'center',
     marginBottom: 4,
@@ -268,12 +262,12 @@ const styles = StyleSheet.create({
     letterSpacing: -0.5,
   },
   saldoNegatif: {
-    color: '#FCA5A5',
+    color: '#DC2626',
   },
   ringkasanRow: {
     flexDirection: 'row',
     marginTop: 20,
-    backgroundColor: 'rgba(255,255,255,0.15)',
+    backgroundColor: 'rgba(255,255,255,0.08)',
     borderRadius: 16,
     padding: 12,
   },
@@ -283,11 +277,11 @@ const styles = StyleSheet.create({
   },
   dividerVertical: {
     width: 1,
-    backgroundColor: 'rgba(255,255,255,0.3)',
+    backgroundColor: 'rgba(255,255,255,0.15)',
     marginHorizontal: 8,
   },
   ringkasanLabel: {
-    color: '#BFDBFE',
+    color: '#94A3B8',
     fontSize: 12,
     marginBottom: 4,
   },
